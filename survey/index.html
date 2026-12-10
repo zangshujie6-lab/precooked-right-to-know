@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>菜单上没有那一行 · 扫码点餐加工信息调查</title>
+<meta name="description" content="101 份问卷、1000 条社媒帖子和 4635 条评论：扫码点餐时代，预制菜的加工信息去哪了。">
+<style>
+/* ========================================================
+   菜单上没有那一行 · 数据新闻
+   暖纸色 / 橙 / 柠檬黄
+   ======================================================== */
+
+:root{
+  --paper:#FBF8EE;
+  --paper-2:#F4EFDE;
+  --lemon:#F6E27A;
+  --lemon-soft:#FBF3C4;
+  --orange:#D9622A;
+  --orange-deep:#B44A19;
+  --ink:#241A12;
+  --ink-2:#4A3A2C;
+  --ink-3:#7A6650;
+  --line:#DFD5BE;
+  --green:#4E7B3C;
+  --dark:#1B1310;
+  --dark-2:#2A1E17;
+  --white:#FFFDF7;
+
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,"Courier New",monospace;
+
+  --maxw:1080px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;}
+a{color:inherit;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+
+/* ---------- 顶部进度 ---------- */
+.progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:99;background:transparent;}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lemon),var(--orange));transition:width .1s linear;}
+
+/* ---------- 导航 ---------- */
+.nav{
+  position:fixed;top:0;left:0;width:100%;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 32px;pointer-events:none;
+  color:#fff;transition:background .35s,color .35s,box-shadow .35s,padding .35s,transform .4s var(--ease);
+}
+.nav.hide{transform:translateY(-110%);}
+.nav.solid{
+  background:rgba(251,248,238,.94);color:var(--ink);
+  box-shadow:0 1px 0 var(--line);padding:11px 32px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.nav-mark{font-size:12.5px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;}
+.nav nav{display:flex;gap:22px;pointer-events:auto;}
+.nav a{font-size:12.5px;letter-spacing:.08em;text-decoration:none;opacity:.55;transition:opacity .25s;}
+.nav a:hover{opacity:1;}
+
+/* ========================================================
+   HERO
+   ======================================================== */
+.hero{
+  position:relative;background:var(--dark);color:var(--white);
+  min-height:100svh;display:flex;align-items:center;
+  padding:104px 0 76px;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(900px 500px at 78% 18%,rgba(217,98,42,.20),transparent 62%),
+    radial-gradient(700px 600px at 8% 92%,rgba(246,226,122,.10),transparent 65%);
+  pointer-events:none;
+}
+.hero-grain{
+  position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.35'/></svg>");
+  mix-blend-mode:overlay;
+}
+.hero-inner{
+  position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 40px;
+  display:grid;grid-template-columns:1.06fr .94fr;gap:48px 56px;align-items:center;
+}
+.kicker{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--lemon);margin:0 0 26px;opacity:.9;
+}
+.hero-copy{max-width:36em;}
+.hero h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(44px,5.4vw,68px);line-height:1.16;letter-spacing:-.01em;
+  margin:0 0 22px;
+}
+.hero h1 em{font-style:normal;color:var(--lemon);position:relative;}
+.hero h1 em::after{
+  content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.34em;
+  background:var(--orange);opacity:.42;z-index:-1;border-radius:2px;
+}
+.dek{font-size:16.5px;line-height:1.95;color:#D9CDBB;margin:0;max-width:33em;}
+.dek b{color:var(--white);font-weight:600;}
+
+/* 手机点餐卡 */
+.phone{
+  position:relative;background:var(--white);color:var(--ink);
+  border-radius:22px;padding:20px 20px 16px;
+  max-width:352px;margin-left:auto;
+  box-shadow:0 34px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);
+  transform:rotate(-1.4deg);
+}
+.phone-bar{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;}
+.phone-title{
+  font-family:var(--serif);font-size:15px;font-weight:700;margin:14px 0 10px;
+  padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.dishes{list-style:none;margin:0;padding:0;}
+.dishes li{
+  display:flex;align-items:baseline;gap:8px;
+  padding:10px 2px;border-bottom:1px dashed #EAE2D0;
+  font-size:14.5px;opacity:0;transform:translateY(8px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),background .4s;
+}
+.dishes li.show{opacity:1;transform:none;}
+.d-name{font-weight:500;}
+.d-price{margin-left:auto;font-family:var(--mono);font-size:13.5px;color:var(--ink-2);}
+.d-tag{font-size:11px;color:var(--orange);background:#FBEDE3;padding:1px 6px;border-radius:4px;}
+.d-missing{
+  border-bottom:none!important;margin-top:6px;border-radius:10px;
+  background:repeating-linear-gradient(135deg,#FBF6E6,#FBF6E6 7px,#F6EFD9 7px,#F6EFD9 14px);
+  color:var(--ink-3);border:1px dashed #D9CBA8!important;
+  padding:11px 10px!important;
+}
+.d-missing.show{animation:missPulse 2.8s ease-in-out 1;}
+.d-missing .d-name{font-weight:600;letter-spacing:.02em;}
+.d-missing .d-price{color:#B9A583;}
+@keyframes missPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(217,98,42,0);}
+  35%{box-shadow:0 0 0 6px rgba(217,98,42,.14);}
+}
+.phone-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:13px;color:var(--ink-2);
+}
+.phone-foot span{background:var(--ink);color:var(--white);border-radius:999px;padding:7px 18px;font-family:var(--sans);font-size:12.5px;}
+
+.hero-stats{
+  display:flex;gap:44px;margin-top:10px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+  grid-column:1 / -1;
+}
+.hero-stats > div{display:flex;flex-direction:column;gap:2px;}
+.hero-stats b{font-family:var(--mono);font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.02em;}
+.hero-stats small{font-size:12px;color:#A8998A;letter-spacing:.02em;}
+.hero-stats .hl b{color:var(--lemon);}
+
+.scroll-hint{
+  position:absolute;left:50%;bottom:24px;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:10.5px;letter-spacing:.22em;color:#8C7C6C;z-index:3;
+}
+.scroll-hint span{
+  display:block;width:1px;height:34px;
+  background:linear-gradient(to bottom,var(--lemon),transparent);
+  animation:hintDrop 2.2s infinite;
+}
+@keyframes hintDrop{0%{opacity:0;transform:scaleY(.2);transform-origin:top;}40%{opacity:1;}100%{opacity:0;transform:scaleY(1);}}
+
+/* ========================================================
+   导语 / 方法条
+   ======================================================== */
+.brief{padding:96px 0 0;border-bottom:1px solid var(--line);}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.sec-kicker{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--orange);margin:0 0 18px;
+}
+.k-no{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--orange);color:#fff;border-radius:999px;
+  min-width:26px;height:20px;padding:0 7px;font-size:10.5px;letter-spacing:.08em;
+}
+h2{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(28px,3.3vw,40px);line-height:1.45;letter-spacing:-.005em;
+  margin:0 0 22px;
+}
+.brief h2{font-size:clamp(26px,2.9vw,36px);}
+.brief-txt p{margin:0 0 16px;color:var(--ink-2);font-size:16.5px;}
+.brief-txt b{color:var(--ink);font-weight:600;background:linear-gradient(transparent 62%,var(--lemon) 62%);}
+.method-strip{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+  margin:56px auto 0;background:var(--line);
+  border-top:1px solid var(--line);
+}
+.method-strip > div{background:var(--paper);padding:22px 8px 24px;text-align:center;}
+.method-strip b{display:block;font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:-.02em;}
+.method-strip small{font-size:11.5px;color:var(--ink-3);}
+
+/* ========================================================
+   章节通用
+   ======================================================== */
+.ch{padding:104px 0;position:relative;}
+.ch.alt{background:var(--paper-2);}
+.ch.dark{background:var(--dark);color:var(--white);}
+.ch.dark h2{color:var(--white);}
+.ch.dark .lead{color:#C9BCAC;}
+.ch.dark .insight{border-left-color:var(--lemon);background:rgba(255,255,255,.045);color:#E5DACA;}
+.ch.dark .insight b{color:var(--lemon);}
+.lead{font-size:16.5px;line-height:1.95;color:var(--ink-2);max-width:60ch;margin:0 0 48px;}
+
+.insight{
+  margin-top:44px;padding:26px 30px;border-left:3px solid var(--orange);
+  background:var(--white);
+}
+.insight p{margin:0 0 12px;font-size:15.5px;line-height:1.9;color:var(--ink-2);}
+.insight p:last-child{margin-bottom:0;}
+.insight b{color:var(--orange-deep);font-weight:600;}
+
+.src{margin-top:26px;font-size:11.5px;line-height:1.75;color:var(--ink-3);letter-spacing:.01em;}
+.ch.dark .src{color:#8E8072;}
+
+/* 悬停读数条 */
+.readout{
+  margin-top:16px;padding:14px 20px;min-height:56px;
+  background:var(--white);border:1px solid var(--line);
+  display:flex;align-items:center;font-size:14px;color:var(--ink-2);
+  transition:border-color .3s,background .3s;
+}
+.ch.alt .readout{background:#FFFCF2;}
+.ch.dark .readout{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#D6C9B9;}
+.readout.live{border-color:var(--orange);}
+.readout b{color:var(--orange);font-family:var(--mono);}
+.ro-default{color:var(--ink-3);font-size:13px;margin:0;}
+.ch.dark .ro-default{color:#8E8072;}
+
+/* ========================================================
+   01 落差图
+   ======================================================== */
+.gap-fig{display:grid;grid-template-columns:1fr 54px 1fr;gap:0;align-items:start;}
+.gap-col h4{
+  display:flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--ink-3);
+  margin:0 0 18px;text-transform:uppercase;font-family:var(--mono);
+}
+.gap-col .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);}
+.gap-col.want .dot{background:var(--orange);}
+
+.gbar{
+  position:relative;height:44px;display:flex;align-items:center;
+  padding:0 12px;margin-bottom:5px;cursor:default;
+  transition:background .25s;
+}
+.gbar i{
+  position:absolute;left:0;top:0;bottom:0;width:0;
+  background:#E8DFC9;border-radius:3px;
+  transition:width 1s var(--ease),background .25s;
+}
+.gap-col.want .gbar i{background:#F3D9C6;}
+.gbar:hover i{background:#DDD0B2;}
+.gap-col.want .gbar:hover i{background:#EFC7AC;}
+.gbar .g-name,.gbar b{position:relative;z-index:2;}
+.gbar .g-name{font-size:14px;color:var(--ink-2);}
+.gbar b{margin-left:auto;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);}
+.gbar.missing{
+  background:transparent;border:1px dashed var(--orange);border-radius:3px;
+  margin-top:8px;padding-left:calc(var(--w,5%) + 16px);
+}
+.gbar.missing i{display:block;background:var(--orange);border-radius:2px;}
+.gbar.missing .g-name{color:var(--ink);font-weight:600;}
+.gbar.missing b{color:var(--orange);font-weight:700;}
+.gbar.missing:hover{background:#FFF3EA;}
+.gbar.ghost-row i{background:repeating-linear-gradient(90deg,#EAE2CE,#EAE2CE 5px,transparent 5px,transparent 10px);}
+.gbar.ghost-row .g-name{color:var(--ink-3);font-style:italic;}
+.gbar.ghost-row b{color:var(--ink-3);}
+
+.gap-mid{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:50px;align-self:stretch;}
+.gap-line{flex:1;width:1px;background:var(--line);min-height:40px;}
+.gap-badge{
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  background:var(--orange);color:#fff;padding:4px 7px;border-radius:3px;
+  writing-mode:horizontal-tb;white-space:nowrap;
+}
+
+/* ========================================================
+   02 三档分类
+   ======================================================== */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;}
+.tier{
+  background:var(--white);border:1px solid var(--line);
+  padding:26px 24px 22px;position:relative;display:flex;flex-direction:column;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;
+  cursor:default;
+}
+.tier:hover{transform:translateY(-6px);box-shadow:0 20px 44px -26px rgba(60,40,20,.4);border-color:#CFC0A2;}
+.tier.hot{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange) inset;}
+.tier header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.t-no{
+  font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--ink);
+  width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;
+  flex:0 0 auto;margin-top:3px;
+}
+.tier.hot .t-no{background:var(--orange);}
+.tier h3{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0;font-weight:700;min-height:2.9em;}
+.t-case{font-size:13.5px;line-height:1.8;color:var(--ink-3);margin:0 0 18px;min-height:5.2em;}
+.t-judge{border-top:1px solid var(--line);padding-top:14px;margin-bottom:12px;}
+.j-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;margin-bottom:6px;}
+.j-row span{color:var(--ink-3);}
+.j-row b{font-family:var(--mono);font-size:12.5px;font-weight:600;}
+.j-row b.no{color:var(--ink-2);}
+.j-row b.yes{color:var(--orange);}
+.t-bar{height:6px;background:#EDE5D2;border-radius:3px;overflow:hidden;margin-bottom:14px;margin-top:auto;}
+.t-bar i{display:block;height:100%;width:0;background:var(--ink-2);transition:width 1.1s var(--ease);}
+.tier.hot .t-bar i{background:var(--orange);}
+.t-note{font-size:12.5px;line-height:1.8;color:var(--ink-3);margin:0;min-height:5.6em;}
+.t-note b{color:var(--ink);}
+
+/* ========================================================
+   03 漏斗
+   ======================================================== */
+.funnel{max-width:760px;margin:0 auto;}
+.f-row{
+  position:relative;display:grid;grid-template-columns:1fr auto auto;
+  align-items:center;gap:10px;padding:16px 0 14px;
+  border-bottom:1px solid var(--line);cursor:default;
+}
+.f-row i{
+  position:absolute;left:0;bottom:0;height:100%;width:0;
+  background:linear-gradient(90deg,rgba(246,226,122,.55),rgba(246,226,122,.18));
+  z-index:0;transition:width 1.1s var(--ease),background .25s;
+}
+.f-row:nth-child(4) i{background:linear-gradient(90deg,rgba(217,98,42,.22),rgba(217,98,42,.06));}
+.f-row:hover i{background:linear-gradient(90deg,rgba(217,98,42,.26),rgba(217,98,42,.08));}
+.f-name{position:relative;z-index:2;font-size:15.5px;padding-left:14px;}
+.f-row b{position:relative;z-index:2;font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.02em;}
+.f-row small{position:relative;z-index:2;font-family:var(--mono);font-size:12px;color:var(--ink-3);min-width:52px;text-align:right;}
+.f-row:nth-child(1) b{color:var(--ink-3);}
+.f-row:nth-child(4) b{color:var(--orange);}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;}
+.duo-card{background:var(--white);border:1px solid var(--line);padding:24px 26px;}
+.duo-card b{display:block;font-family:var(--mono);font-size:34px;font-weight:600;color:var(--orange);line-height:1.2;margin-bottom:10px;}
+.duo-card p{margin:0;font-size:14px;line-height:1.85;color:var(--ink-2);}
+.duo-card p b{display:inline;font-family:var(--sans);font-size:14px;color:var(--ink);background:linear-gradient(transparent 62%,var(--lemon) 62%);}
+
+/* ========================================================
+   04 沉默（深色）
+   ======================================================== */
+.silence{display:grid;grid-template-columns:1.35fr .9fr;gap:44px;align-items:start;}
+.big-num b{display:block;font-family:var(--mono);font-size:clamp(52px,7vw,86px);font-weight:600;line-height:1;color:var(--lemon);letter-spacing:-.04em;}
+.big-num small{display:block;font-size:13px;color:#A8998A;margin-top:10px;letter-spacing:.02em;}
+
+.s-split{margin-top:36px;}
+.s-branch{padding:16px 0;border-top:1px solid rgba(255,255,255,.1);cursor:default;}
+.s-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;}
+.s-head b{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--white);}
+.s-head span{font-size:13.5px;color:#B9AC9C;}
+.s-track{height:8px;background:rgba(255,255,255,.09);border-radius:4px;overflow:hidden;}
+.s-track i{display:block;height:100%;width:0;background:#6E5C4A;transition:width 1.2s var(--ease),background .3s;}
+.s-branch[data-k="exit"] .s-track i{background:var(--lemon);}
+.s-branch[data-k="voice"] .s-track i{background:var(--orange);}
+.s-desc{font-size:12.5px;line-height:1.8;color:#8E8072;margin:10px 0 0;max-width:38em;transition:color .3s;}
+.s-branch:hover .s-desc{color:#D6C9B9;}
+
+.s-note{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:26px 24px;}
+.s-note-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lemon);margin:0 0 10px;}
+.s-note-b{font-size:13px;line-height:1.8;color:#B9AC9C;margin:0 0 16px;}
+.mini-bars{list-style:none;margin:0 0 16px;padding:0;}
+.mini-bars li{display:grid;grid-template-columns:1fr 96px 30px;align-items:center;gap:8px;padding:7px 0;font-size:12.5px;color:#C9BCAC;}
+.mini-bars i{display:block;height:6px;background:rgba(255,255,255,.1);border-radius:3px;position:relative;overflow:hidden;}
+.mini-bars i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--orange);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease);}
+.mini-bars.on i::after{transform:scaleX(1);}
+.mini-bars b{font-family:var(--mono);text-align:right;color:var(--white);}
+.s-note-f{font-size:12px;line-height:1.8;color:#8E8072;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);}
+.s-note-f b{color:var(--lemon);}
+
+/* ========================================================
+   05 选择实验
+   ======================================================== */
+.choice{display:grid;grid-template-columns:.8fr .8fr 1.05fr;gap:26px;align-items:end;padding:0 0 8px;}
+.c-col{cursor:default;}
+.c-top{margin-bottom:10px;}
+.c-top b{display:block;font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1;}
+.c-col.wide .c-top b{color:var(--orange);}
+.c-top span{font-size:12.5px;color:var(--ink-3);}
+.c-bar{height:230px;background:var(--paper-2);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;overflow:hidden;position:relative;}
+.c-bar i{
+  display:block;width:100%;height:0;background:var(--ink-2);border-radius:4px 4px 0 0;
+  transition:height 1.15s var(--ease),background .3s;
+}
+.c-col.wide .c-bar i{background:linear-gradient(to top,var(--orange),#E88B5C);}
+.c-col:hover .c-bar i{background:var(--orange);}
+.c-desc{font-size:12.5px;color:var(--ink-3);line-height:1.7;margin:12px 0 0;font-style:italic;}
+
+/* ========================================================
+   06 社媒
+   ======================================================== */
+.attitude{margin-bottom:10px;}
+.at-bar{display:flex;height:74px;border-radius:5px;overflow:hidden;background:#EDE5D2;}
+.at-seg{
+  width:0;min-width:48px;display:flex;flex-direction:column;justify-content:center;
+  padding:0 12px;color:#fff;position:relative;overflow:hidden;
+  transition:width 1.2s var(--ease),filter .25s;cursor:default;flex:0 1 auto;
+}
+.at-seg:hover{filter:brightness(1.12);}
+.at-seg b{font-family:var(--mono);font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;}
+.at-seg span{font-size:11.5px;opacity:.85;white-space:nowrap;}
+.at-seg.ok{background:#5F6F4A;}
+.at-seg.q{background:#C08A2E;}
+.at-seg.bad{background:var(--orange);}
+.at-seg.hold{background:#8A7A66;padding:0 8px;}
+.at-seg.hold b{font-size:12.5px;}
+.at-seg.hold span{display:none;}
+.at-legend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:10px;}
+
+.words{margin-top:56px;display:block;}
+.w-title{font-family:var(--serif);font-size:21px;font-weight:700;margin:0;line-height:1.6;}
+.w-cloud{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:baseline;margin-top:20px;}
+.w-cloud span{
+  font-family:var(--serif);font-size:calc(23px * var(--s));font-weight:700;
+  color:var(--ink);opacity:0;transform:translateY(10px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),color .25s;
+  cursor:default;
+}
+.w-cloud.on span{opacity:1;transform:none;}
+.w-cloud span:hover{color:var(--orange);}
+.w-cloud span:nth-child(1){color:var(--orange);}
+.w-cloud span:nth-child(2){color:var(--orange-deep);}
+.w-note{font-size:13.5px;color:var(--ink-3);margin:26px 0 0;line-height:1.85;max-width:52em;}
+.w-note b{color:var(--ink);}
+
+.cmt{margin-top:64px;padding-top:44px;border-top:1px solid var(--line);}
+.cmt-head h3{font-family:var(--serif);font-size:clamp(22px,2.5vw,30px);line-height:1.5;margin:0 0 16px;font-weight:700;}
+.cmt-head .lead{margin-bottom:28px;font-size:15px;}
+
+.quote-wall{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.quote-wall blockquote{
+  margin:0;background:var(--white);border:1px solid var(--line);
+  padding:22px 24px 18px;position:relative;
+  transition:transform .35s var(--ease),border-color .3s,box-shadow .35s;
+}
+.quote-wall blockquote::before{
+  content:"“";position:absolute;top:6px;right:16px;
+  font-family:var(--serif);font-size:44px;color:#EDE3CB;line-height:1;
+}
+.quote-wall blockquote:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:0 14px 32px -22px rgba(60,40,20,.4);}
+.quote-wall p{
+  font-family:var(--serif);font-size:16px;line-height:1.75;margin:0 0 12px;
+  color:var(--ink);position:relative;z-index:1;
+}
+.quote-wall cite{font-size:11.5px;color:var(--ink-3);font-style:normal;letter-spacing:.02em;}
+
+/* ========================================================
+   07 责任
+   ======================================================== */
+.resp{max-width:860px;}
+.r-row{
+  display:grid;grid-template-columns:130px 1fr 76px;align-items:center;gap:16px;
+  padding:22px 0 18px;border-bottom:1px solid var(--line);cursor:default;
+}
+.r-name{font-size:14.5px;}
+.r-bar{height:26px;background:#EDE5D2;border-radius:3px;overflow:hidden;}
+.r-bar i{display:block;height:100%;width:0;background:var(--ink-2);transition:width 1.1s var(--ease),background .3s;}
+.r-row:hover .r-bar i{background:var(--orange);}
+.r-row b{font-family:var(--mono);font-size:19px;font-weight:600;text-align:right;}
+.r-why{
+  grid-column:2 / -1;font-size:12.5px;line-height:1.8;color:var(--ink-3);
+  margin:6px 0 0;max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .45s var(--ease),opacity .35s,margin .35s;
+}
+.r-row:hover .r-why,.r-row.open .r-why{max-height:96px;opacity:1;}
+.r-row.open .r-bar i{background:var(--orange);}
+.r-row.open .r-name{font-weight:600;}
+
+/* ========================================================
+   08 结论
+   ======================================================== */
+.ch.end{background:var(--lemon-soft);}
+.layers{display:flex;flex-direction:column;gap:1px;background:#E3D69E;border:1px solid #E3D69E;}
+.layer{
+  display:grid;grid-template-columns:54px 1fr 48px;align-items:center;gap:20px;
+  background:var(--paper);padding:22px 24px;cursor:default;
+  transition:background .3s,padding-left .35s var(--ease);
+}
+.layer:hover{background:var(--white);padding-left:30px;}
+.l-no{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-3);}
+.layer h4{font-family:var(--serif);font-size:17px;margin:0 0 4px;font-weight:700;}
+.layer p{font-size:13px;line-height:1.8;color:var(--ink-2);margin:0;}
+.layer p b{color:var(--orange-deep);}
+.l-state{
+  font-family:var(--serif);font-size:15px;color:var(--orange);
+  border:1.5px solid var(--orange);border-radius:3px;
+  width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  transform:rotate(-7deg);opacity:.85;
+}
+
+.actions{margin-top:56px;background:var(--dark);color:var(--white);padding:40px 44px;}
+.actions h3{font-family:var(--serif);font-size:22px;margin:0 0 22px;font-weight:700;}
+.actions ol{margin:0;padding-left:22px;}
+.actions li{font-size:14.5px;line-height:1.9;color:#D6C9B9;margin-bottom:14px;padding-left:6px;}
+.actions li::marker{color:var(--lemon);font-family:var(--mono);}
+.actions b{color:var(--white);font-weight:600;}
+
+.limits{margin-top:48px;padding-top:32px;border-top:1px solid #E0D3A4;}
+.limits h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 16px;}
+.limits ul{margin:0;padding-left:20px;}
+.limits li{font-size:13px;line-height:1.9;color:var(--ink-2);margin-bottom:8px;}
+.limits b{color:var(--ink);}
+
+/* ========================================================
+   页脚
+   ======================================================== */
+.foot{background:var(--dark);color:#8E8072;padding:56px 0 64px;}
+.f-t{font-family:var(--serif);font-size:20px;color:var(--white);margin:0 0 16px;font-weight:700;}
+.f-d{font-size:12px;line-height:1.9;margin:0 0 6px;}
+.f-c{font-size:11px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);}
+
+/* ========================================================
+   进场动画
+   ======================================================== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.rv.in{opacity:1;transform:none;}
+
+/* ---------- 进入视口后条形展开 ---------- */
+.gap-fig.on .gbar i{width:var(--w,0);}
+.tiers.on .t-bar i{width:var(--w,0);}
+.funnel.on .f-row i{width:var(--w,0);}
+.choice.on .c-bar i{height:var(--h,0);}
+.choice.on .c-col:nth-child(1) .c-bar i{transition-delay:.05s;}
+.choice.on .c-col:nth-child(2) .c-bar i{transition-delay:.22s;}
+.choice.on .c-col:nth-child(3) .c-bar i{transition-delay:.39s;}
+.attitude.on .at-seg{width:var(--w,0);}
+.attitude.on .at-seg:nth-child(2){transition-delay:.12s;}
+.attitude.on .at-seg:nth-child(3){transition-delay:.24s;}
+.attitude.on .at-seg:nth-child(4){transition-delay:.36s;}
+.resp.on .r-bar i{width:var(--w,0);}
+.words.on .w-cloud span{opacity:1;transform:none;}
+
+/* ========================================================
+   响应式
+   ======================================================== */
+@media (max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:44px;padding:0 28px;}
+  .phone{margin:0;max-width:100%;transform:none;}
+  .hero-stats{gap:26px;flex-wrap:wrap;}
+  .hero-stats b{font-size:24px;}
+  .brief-grid{grid-template-columns:1fr;gap:32px;}
+  .method-strip{grid-template-columns:repeat(3,1fr);}
+  .method-strip > div:nth-child(4),.method-strip > div:nth-child(5){display:none;}
+  .gap-fig{grid-template-columns:1fr;}
+  .gap-mid{flex-direction:row;padding:14px 0;}
+  .gap-line{width:auto;height:1px;flex:1;min-height:0;}
+  .gap-badge{writing-mode:horizontal-tb;}
+  .tiers{grid-template-columns:1fr;}
+  .t-case{min-height:0;}
+  .silence{grid-template-columns:1fr;gap:34px;}
+  .choice{grid-template-columns:1fr 1fr;gap:16px;}
+  .choice .c-col.wide{grid-column:1 / -1;}
+  .c-bar{height:170px;}
+  .words{grid-template-columns:1fr;gap:24px;}
+  .quote-wall{grid-template-columns:1fr;}
+  .r-row{grid-template-columns:100px 1fr 62px;gap:10px;}
+  .r-why{grid-column:1 / -1;}
+  .layer{grid-template-columns:40px 1fr 44px;gap:12px;padding:18px 16px;}
+  .actions{padding:30px 24px;}
+  .wrap{padding:0 22px;}
+  .nav nav{display:none;}
+  .ch{padding:76px 0;}
+  .brief{padding:70px 0 0;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important;}
+  .rv{opacity:1;transform:none;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="nav">
+  <span class="nav-mark">菜单上没有那一行</span>
+  <nav>
+    <a href="#ch1">落差</a>
+    <a href="#ch2">分类</a>
+    <a href="#ch3">追问</a>
+    <a href="#ch4">沉默</a>
+    <a href="#ch5">选择</a>
+    <a href="#ch6">网上</a>
+    <a href="#ch7">责任</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="kicker">数据新闻 · 扫码点餐与加工信息</p>
+      <h1>菜单上<br><em>没有那一行</em></h1>
+      <p class="dek">扫码点餐把菜名、价格、图片、销量都搬进了手机。<br>唯独没搬一句话——<b>这道菜，是怎么做出来的。</b></p>
+    </div>
+
+    <div class="phone" id="heroPhone" aria-hidden="true">
+      <div class="phone-bar">
+        <span>桌号 A07</span><span class="dots">···</span>
+      </div>
+      <div class="phone-title">热菜 · 湘菜小馆</div>
+      <ul class="dishes">
+        <li data-k="name"><span class="d-name">辣椒炒肉</span><span class="d-price">¥38</span></li>
+        <li data-k="img"><span class="d-name">剁椒鱼头</span><span class="d-price">¥68</span></li>
+        <li data-k="sale"><span class="d-name">农家小炒肉</span><span class="d-price">¥42</span><span class="d-tag">月售 1200+</span></li>
+        <li data-k="spicy"><span class="d-name">干锅花菜</span><span class="d-price">¥32</span><span class="d-tag">微辣</span></li>
+        <li class="d-missing" data-k="process"><span class="d-name">加工方式</span><span class="d-price">—</span></li>
+      </ul>
+      <div class="phone-foot">合计 ¥180 <span>去支付</span></div>
+    </div>
+
+    <div class="hero-stats">
+      <div><b>101</b><small>份有效问卷</small></div>
+      <div class="hl"><b>5.0%</b><small>说在页面上见过加工方式</small></div>
+      <div><b>70.3%</b><small>希望菜单说明加工来源</small></div>
+    </div>
+
+    <div class="scroll-hint"><span></span>往下看</div>
+  </div>
+</section>
+
+<!-- ============ 导语 / 方法简报 ============ -->
+<section class="brief">
+  <div class="wrap brief-grid">
+    <div>
+      <p class="sec-kicker">这件事为什么值得查</p>
+      <h2>点餐的动作被搬到了线上，<br>判断的依据却留在了线下。</h2>
+    </div>
+    <div class="brief-txt">
+      <p>过去你站在店里，能看见明档、能听见后厨的油锅、能闻到味。扫码点餐之后，这些线索全部消失，屏幕上只剩下被精心排版过的菜名、图片和价格。</p>
+      <p>而“这道菜是现做的，还是复热的”，恰恰是消费者最在意、也最难自己验证的信息——经济学把这类商品叫<b>信任品</b>：你吃完也无法确认，只能选择信或不信。</p>
+      <p>我们用一份 101 人的问卷、两个平台 1268 条帖子和 4635 条评论，去回答三个问题：<b>人们想知道什么、能看到什么、以及看不到时会怎么做。</b></p>
+    </div>
+  </div>
+  <div class="wrap method-strip">
+    <div><b>101</b><small>问卷有效样本</small></div>
+    <div><b>1268</b><small>微博+抖音帖文</small></div>
+    <div><b>4635</b><small>评论区留言</small></div>
+    <div><b>5</b><small>个采集方向</small></div>
+    <div><b>2026.11</b><small>调查时间</small></div>
+  </div>
+</section>
+
+<!-- ============ 01 落差 ============ -->
+<section class="ch" id="ch1">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="k-no">01</span>看得见的与想看见的</p>
+    <h2>页面把能卖的都摆了出来，<br>唯独省掉了能判断的那一项。</h2>
+    <p class="lead">我们请受访者回忆：刚才那家店的扫码页面上，你见到过哪些信息？再问：你希望菜单标出哪些？<br>两组答案放在一起，缺口一目了然。</p>
+
+    <div class="gap-fig" id="gapFig">
+      <div class="gap-col">
+        <h4><span class="dot"></span>扫码页面上见到的</h4>
+        <div class="gbar" data-v="90.1"><i></i><span class="g-name">菜名</span><b>90.1%</b></div>
+        <div class="gbar" data-v="89.1"><i></i><span class="g-name">价格</span><b>89.1%</b></div>
+        <div class="gbar" data-v="89.1"><i></i><span class="g-name">菜品图片</span><b>89.1%</b></div>
+        <div class="gbar" data-v="48.5"><i></i><span class="g-name">销量</span><b>48.5%</b></div>
+        <div class="gbar" data-v="47.5"><i></i><span class="g-name">辣度口味</span><b>47.5%</b></div>
+        <div class="gbar" data-v="14.9"><i></i><span class="g-name">原料分量</span><b>14.9%</b></div>
+        <div class="gbar missing" data-v="5"><i></i><span class="g-name">加工方式</span><b>5.0%</b></div>
+      </div>
+
+      <div class="gap-mid" aria-hidden="true">
+        <span class="gap-line"></span>
+        <span class="gap-badge">缺口</span>
+        <span class="gap-line"></span>
+      </div>
+
+      <div class="gap-col want">
+        <h4><span class="dot"></span>希望菜单标出的</h4>
+        <div class="gbar" data-v="70.3"><i></i><span class="g-name">加工来源</span><b>70.3%</b></div>
+        <div class="gbar" data-v="68.3"><i></i><span class="g-name">门店工序</span><b>68.3%</b></div>
+        <div class="gbar" data-v="63.4"><i></i><span class="g-name">是否冷冻预处理</span><b>63.4%</b></div>
+        <div class="gbar" data-v="50.5"><i></i><span class="g-name">原料信息</span><b>50.5%</b></div>
+        <div class="gbar ghost-row"><i></i><span class="g-name">（菜名价格已默认存在）</span><b>—</b></div>
+      </div>
+    </div>
+
+    <div class="readout" id="gapReadout">
+      <p class="ro-default">把鼠标停在任意一根条上，看它对应的人数与问法。</p>
+    </div>
+
+    <div class="insight">
+      <p><b>同一个词，两个位置。</b>“加工方式”在“见到”一栏垫底（5.0%，101 人里只有 5 人），在“希望”一栏却排进前三（63.4%–70.3%）。这不是需求不足，是<b>供给缺席</b>。</p>
+    </div>
+
+    <p class="src">图表 01 · 多选题，N=101。问法：“刚才的扫码页面上，你见到过以下哪些信息？”／“你希望菜单上标出哪些信息？”</p>
+  </div>
+</section>
+
+<!-- ============ 02 分类 ============ -->
+<section class="ch alt" id="ch2">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="k-no">02</span>一个词，两种意思</p>
+    <h2>“这算不算预制菜”，<br>商家和顾客用的不是同一把尺。</h2>
+    <p class="lead">我们给了三个情景，请受访者判断“这算不算预制菜”。三档的答案落差极大——因为政策按<b>工业化程度</b>划线，消费者按<b>门店里看得见的动作</b>划线。</p>
+
+    <div class="tiers" id="tiers">
+      <article class="tier" data-i="0">
+        <header><span class="t-no">A</span><h3>全流程现做</h3></header>
+        <p class="t-case">原料进场，切配、腌制、烹炒都在门店完成，没有预包装半成品。</p>
+        <div class="t-judge">
+          <div class="j-row"><span>政策口径</span><b class="no">不属于预制菜</b></div>
+          <div class="j-row"><span>公众判定</span><b>9.9% 认为“算”</b></div>
+        </div>
+        <div class="t-bar"><i style="--w:9.9%"></i></div>
+        <p class="t-note">连最没有争议的一档，也有近一成人判错——说明“预制菜”在公众心里不是分类，是一个贬义标签。</p>
+      </article>
+
+      <article class="tier hot" data-i="1">
+        <header><span class="t-no">B</span><h3>中央厨房预处理<br>＋门店炒制</h3></header>
+        <p class="t-case">肉在中央厨房切好、腌好、真空分装，冷链到店，厨师在锅里翻炒出锅气。</p>
+        <div class="t-judge">
+          <div class="j-row"><span>政策口径</span><b class="no">不属于预制菜</b></div>
+          <div class="j-row"><span>公众判定</span><b class="yes">53.5% 认为“算”</b></div>
+        </div>
+        <div class="t-bar"><i style="--w:53.5%"></i></div>
+        <p class="t-note">一半以上的人，把“门店现炒”判成了预制菜。他们看的不是工厂，是<b>“有没有拆包装”</b>。</p>
+      </article>
+
+      <article class="tier" data-i="2">
+        <header><span class="t-no">C</span><h3>成品复热</h3></header>
+        <p class="t-case">料理包到店，剪袋、倒进锅里加热，装盘上桌。</p>
+        <div class="t-judge">
+          <div class="j-row"><span>政策口径</span><b class="yes">属于预制菜</b></div>
+          <div class="j-row"><span>公众判定</span><b class="yes">86.1% 认为“算”</b></div>
+        </div>
+        <div class="t-bar"><i style="--w:86.1%"></i></div>
+        <p class="t-note">唯一有共识的一档。分歧不在“什么是预制菜”，而在<b>中间那一段</b>。</p>
+      </article>
+    </div>
+
+    <div class="readout" id="tierReadout">
+      <p class="ro-default">把鼠标停在任意一档上，看两种分类法为什么对不上。</p>
+    </div>
+
+    <div class="insight">
+      <p><b>所以“加强科普”是错位的解法。</b>当一个人说“中央厨房的也算预制菜”，他不是不懂定义，而是在用唯一能观察到的证据下判断——<b>有没有在店里从头做到尾</b>。要求他改口，等于要求他放弃自己唯一的判断依据。</p>
+      <p>真正该改的是标签本身：<b>别只标“是不是预制菜”，要标“哪一步在工厂、哪一步在门店”</b>。这一行字，两套分类法都能读懂。</p>
+    </div>
+
+    <p class="src">图表 02 · 单选，N=101。政策口径依据 2024 年市场监管总局等六部门《关于加强预制菜食品安全监管 促进产业高质量发展的通知》。</p>
+  </div>
+</section>
+
+<!-- ============ 03 追问 ============ -->
+<section class="ch" id="ch3">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="k-no">03</span>从想知道，到问出口</p>
+    <h2>一半以上的人，<br>从头到尾没问过一句。</h2>
+    <p class="lead">不知道可以问。但问，是有成本的：要叫住服务员、要显得自己挑剔、要接受对方可能答不上来。这条路上，人是一层层掉下去的。</p>
+
+    <div class="funnel" id="funnel">
+      <div class="f-row" data-n="101" data-p="100" data-label="全部受访者">
+        <span class="f-name">全部受访者</span><i style="--w:100%"></i><b>101</b><small>100%</small>
+      </div>
+      <div class="f-row" data-n="59" data-p="58.4" data-label="会留意加工方式">
+        <span class="f-name">会留意“是不是现做”</span><i style="--w:58.4%"></i><b>59</b><small>58.4%</small>
+      </div>
+      <div class="f-row" data-n="44" data-p="43.6" data-label="问过店员">
+        <span class="f-name">真的开口问过店员</span><i style="--w:43.6%"></i><b>44</b><small>43.6%</small>
+      </div>
+      <div class="f-row" data-n="17" data-p="16.8" data-label="得到明确答复">
+        <span class="f-name">得到明确答复</span><i style="--w:16.8%"></i><b>17</b><small>16.8%</small>
+      </div>
+    </div>
+
+    <div class="readout" id="funnelReadout">
+      <p class="ro-default">悬停任意一层，看这一层流失了多少人。</p>
+    </div>
+
+    <div class="duo">
+      <div class="duo-card">
+        <b>56.4%</b>
+        <p>从未问过店员“这是现做的吗”。不是不想知道，是<b>问了显得麻烦</b>。</p>
+      </div>
+      <div class="duo-card">
+        <b>17 / 44</b>
+        <p>问过的人里，只有 17 人得到明确答复；另 17 人得到的是“应该是吧”“差不多”这类模糊回答。</p>
+      </div>
+    </div>
+
+    <div class="insight">
+      <p><b>“可以问”不等于“问得到”。</b>把一个信息义务设计成“消费者可主动询问”，等于把成本转给了最没有议价能力的一方：顾客要在点菜的三十秒里，为一顿饭发起一次小型质询。</p>
+    </div>
+
+    <p class="src">图表 03 · Q8 单选 N=101；Q9 仅对“问过”的 44 人追问。</p>
+  </div>
+</section>
+
+<!-- ============ 04 沉默 ============ -->
+<section class="ch dark" id="ch4">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="k-no">04</span>吃出来不对，然后呢</p>
+    <h2>绝大多数人不吵，<br>只是下次不来了。</h2>
+    <p class="lead">87.1% 的受访者遇到过“和预期不符”——以为是现炒，吃起来像复热。但真正会投诉的不到三成。</p>
+
+    <div class="silence" id="silence">
+      <div class="s-left">
+        <div class="big-num"><b count="87.1">87.1%</b><small>至少偶尔遇到“和预期不符”</small></div>
+        <div class="s-split">
+          <div class="s-branch" data-k="exit">
+            <div class="s-head"><b>81.2%</b><span>下次不再点这道菜</span></div>
+            <div class="s-track"><i style="--w:81.2%"></i></div>
+            <p class="s-desc">没有投诉、没有留言、没有解释。商家收到的唯一信号，是这道菜的销量悄悄掉了。</p>
+          </div>
+          <div class="s-branch" data-k="voice">
+            <div class="s-head"><b>29.7%</b><span>向商家投诉</span></div>
+            <div class="s-track"><i style="--w:29.7%"></i></div>
+            <p class="s-desc">只有这部分人，把自己的不满变成了商家能听见的声音。</p>
+          </div>
+          <div class="s-branch" data-k="post">
+            <div class="s-head"><b>24.8%</b><span>发到社交平台吐槽</span></div>
+            <div class="s-track"><i style="--w:24.8%"></i></div>
+            <p class="s-desc">说给别人听，但商家未必听得到——除非事情闹大。</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="s-note">
+        <p class="s-note-t">同一个动作，在社媒上的比例</p>
+        <p class="s-note-b">微博 299 条明确记录了“发现之后做了什么”的帖子里：</p>
+        <ul class="mini-bars">
+          <li data-v="34.4"><span>发帖吐槽</span><i style="--w:34.4%"></i><b>103</b></li>
+          <li data-v="6.7"><span>向商家投诉</span><i style="--w:6.7%"></i><b>20</b></li>
+          <li data-v="4.3"><span>要求退款补偿</span><i style="--w:4.3%"></i><b>13</b></li>
+          <li data-v="3.3"><span>当场询问</span><i style="--w:3.3%"></i><b>10</b></li>
+        </ul>
+        <p class="s-note-f">而商家一方在这 299 条里做出了 <b>126 次解释</b>、仅 <b>1 次退款</b>。解释是最便宜的回应。</p>
+      </aside>
+    </div>
+
+    <div class="insight">
+      <p><b>退出不携带原因。</b>在信任品市场里，“用脚投票”是失灵的：你不去了，商家只会以为你嫌贵、嫌远、口味不合。低投诉率从来不是“问题不大”的证据，而是<b>发声能力不足</b>的证据。</p>
+      <p>所以真正该监测的指标，也许不是“投诉量”，而是<b>“有多少人选择了沉默”</b>。</p>
+    </div>
+
+    <p class="src">图表 04 · 问卷 Q10/Q11 多选，N=101；社媒为微博“消费者行为与商家回应”299 条编码样本。</p>
+  </div>
+</section>
+
+<!-- ============ 05 选择 ============ -->
+<section class="ch" id="ch5">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="k-no">05</span>标了，就会选吗</p>
+    <h2>人们说想知情，<br>但真到点菜那一步，价格更响。</h2>
+    <p class="lead">问卷里做了一个二选一：<b>两家餐厅其他条件相同</b>，一家在扫码页面上标注了“中央厨房预处理、门店复热”，另一家没有任何加工说明。你更可能点哪家？</p>
+
+    <div class="choice" id="choice">
+      <div class="c-col" data-k="labeled">
+        <div class="c-top"><b>23.8%</b><span>选标注的那家</span></div>
+        <div class="c-bar"><i style="--h:23.8%"></i></div>
+        <p class="c-desc">愿意披露本身，被当成一种质量信号。</p>
+      </div>
+      <div class="c-col" data-k="unlabeled">
+        <div class="c-top"><b>26.7%</b><span>选没标注的那家</span></div>
+        <div class="c-bar"><i style="--h:26.7%"></i></div>
+        <p class="c-desc">可能把“没标”读成了“没必要标”。</p>
+      </div>
+      <div class="c-col wide" data-k="other">
+        <div class="c-top"><b>47.5%</b><span>两家都可能，看口味价格</span></div>
+        <div class="c-bar"><i style="--h:47.5%"></i></div>
+        <p class="c-desc">信息不是决策变量，口味与价格才是。</p>
+      </div>
+    </div>
+
+    <div class="readout" id="choiceReadout">
+      <p class="ro-default">悬停任意一根柱，看这组人为什么这么选。</p>
+    </div>
+
+    <div class="insight">
+      <p><b>这是全篇最该被记住的一张图。</b>注意标注的内容是“门店复热”——等于自曝短板。即便如此，仍有 23.8% 的人选它，说明确实有一部分人把“肯说”当作信任信号；但比例仍低于“不标”的 26.7%，还有近一半人根本不把这件事纳入决策。</p>
+      <p>结论不是“消费者虚伪”，而是：<b>知情是事后才被激活的需求</b>。吃的时候不在意，吃出问题才追问。这种需求结构，市场自己修不好——必须由规则提前设定默认值。</p>
+    </div>
+
+    <p class="src">图表 05 · 单选，N=101。选项为互斥三选一，另有 2 人表示“说不清”。</p>
+  </div>
+</section>
+
+<!-- ============ 06 社媒 ============ -->
+<section class="ch alt" id="ch6">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="k-no">06</span>网上的人，是怎么说的</p>
+    <h2>公开场合多认可，<br>问卷里说“被糊弄过”。</h2>
+    <p class="lead">在微博样本里，我们筛出 <b>320 条</b>对“现炒”“现做”这类宣传用语明确表态的帖子，逐条编码。结果有点反直觉。</p>
+
+    <div class="attitude" id="attitude">
+      <div class="at-bar">
+        <div class="at-seg ok" data-k="rec" style="--w:46.9%"><b>46.9%</b><span>认可</span></div>
+        <div class="at-seg q" data-k="que" style="--w:31.6%"><b>31.6%</b><span>质疑</span></div>
+        <div class="at-seg bad" data-k="lie" style="--w:17.2%"><b>17.2%</b><span>指认不符</span></div>
+        <div class="at-seg hold" data-k="hold" style="--w:4.4%"><b>4.4%</b><span>保留</span></div>
+      </div>
+      <div class="at-legend">
+        <span>320 条明确态度 · 认可多于质疑</span>
+        <span>图表 06</span>
+      </div>
+    </div>
+
+    <div class="readout" id="attitudeReadout">
+      <p class="ro-default">悬停任意一段，看一段真实原话。</p>
+    </div>
+
+    <div class="words">
+      <p class="w-title">他们在意的，其实就两个词</p>
+      <div class="w-cloud" id="wordCloud">
+        <span data-w="70" style="--s:1.9">现炒</span>
+        <span data-w="57" style="--s:1.6">现做</span>
+        <span data-w="28" style="--s:1.15">现炒现做</span>
+        <span data-w="6" style="--s:.85">手工现做</span>
+        <span data-w="4" style="--s:.8">现点现做</span>
+        <span data-w="2" style="--s:.75">门店现制</span>
+        <span data-w="2" style="--s:.75">大厨现做</span>
+        <span data-w="1" style="--s:.7">明档现炒</span>
+      </div>
+      <p class="w-note">320 条里出现 170 次“现炒/现做”。这不是一个菜品描述词，是一份<b>口头承诺</b>。</p>
+    </div>
+
+    <div class="cmt">
+      <div class="cmt-head">
+        <p class="sec-kicker"><span class="k-no">06b</span>4635 条评论里</p>
+        <h3>近三成留言，在认真讨论“这菜怎么做出来的”</h3>
+        <p class="lead">我们原以为评论区都是“看起来好好吃”。抽出来编码后发现：微博 901 条主评论里 287 条（31.9%）、抖音 993 条里 287 条（28.9%）直接涉及加工方式。</p>
+      </div>
+      <div class="quote-wall" id="quoteWall">
+        <blockquote data-src="抖音">
+          <p>预制的放锅里扒拉几下就是现炒的了</p>
+          <cite>一条把“两套分类法”说透了的评论 · 抖音</cite>
+        </blockquote>
+        <blockquote data-src="抖音">
+          <p>一客户说鱼是预制的不是现杀的，老板当场把她拉过来全程让对方看着出锅</p>
+          <cite>前台补救：把后台临时搬到前台 · 抖音</cite>
+        </blockquote>
+        <blockquote data-src="微博">
+          <p>日本人的预制菜和现炒一个价格吗？</p>
+          <cite>把问题从“知情”推到“定价” · 微博</cite>
+        </blockquote>
+        <blockquote data-src="微博">
+          <p>不是不接受预制菜，只是不能接受明明是预制菜还偏要说是现炒现做的</p>
+          <cite>多数人的底线其实在这 · 微博</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="insight">
+      <p><b>这不是矛盾，是场合不同。</b>同一个人，在公开平台上会给出更温和的回答——因为质疑需要证据，而证据在店里、在锅里，不在手机里。问卷是匿名的，他才说“我被糊弄过”。</p>
+      <p>对做数据的人来说，这是一条方法论警告：<b>社媒情感分析测的是“可以公开表达的态度”，它不能替代问卷调查，两者只能对照，不能互校。</b></p>
+    </div>
+
+    <p class="src">图表 06 · 微博主体样本 1000 条（五方向 240/240/240/179/101）；态度编码取自“宣传用语态度”320 条。评论统计仅计 ≥4 字主评论，关键词表 20 个。</p>
+  </div>
+</section>
+
+<!-- ============ 07 责任 ============ -->
+<section class="ch" id="ch7">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="k-no">07</span>这件事该谁管</p>
+    <h2>四方都被点名，<br>但没有一方独自过半。</h2>
+    <p class="lead">我们列了四个可能的责任方，请受访者多选。</p>
+
+    <div class="resp" id="resp">
+      <div class="r-row" data-k="biz">
+        <span class="r-name">商家</span>
+        <div class="r-bar"><i style="--w:69.3%"></i></div>
+        <b>69.3%</b>
+        <p class="r-why">最直接的信息持有者，也是唯一知道“这袋是不是刚剪开的”一方。</p>
+      </div>
+      <div class="r-row" data-k="plat">
+        <span class="r-name">点餐平台 / SaaS</span>
+        <div class="r-bar"><i style="--w:64.4%"></i></div>
+        <b>64.4%</b>
+        <p class="r-why">真正决定菜单长什么样的一方。字段是它设计的，留不留“加工方式”这一栏，是产品决策。</p>
+      </div>
+      <div class="r-row" data-k="gov">
+        <span class="r-name">监管部门</span>
+        <div class="r-bar"><i style="--w:57.4%"></i></div>
+        <b>57.4%</b>
+        <p class="r-why">定规则、定罚则。目前预制菜的定义有了，菜单披露的强制条款还没有。</p>
+      </div>
+      <div class="r-row" data-k="assoc">
+        <span class="r-name">行业协会</span>
+        <div class="r-bar"><i style="--w:48.5%"></i></div>
+        <b>48.5%</b>
+        <p class="r-why">可做团体标准与自律公约，但没有强制力。</p>
+      </div>
+    </div>
+
+    <div class="readout" id="respReadout">
+      <p class="ro-default">悬停任意一行，看这一方为什么被点名。</p>
+    </div>
+
+    <div class="insight">
+      <p><b>责任分散，是这件事拖了这么久的真正原因。</b>每个人都认为“这该有人管”，但没有一个主体觉得“这就是我的事”。学者把这叫<b>有组织的不负责任</b>：风险被制造出来，却没有任何一个组织认领它。</p>
+      <p>而杠杆其实很清楚——<b>谁控制点餐界面，谁就承担披露义务</b>。全国几百万家门店，一家一家去查不现实；但点餐系统只有那么几家，改一个字段，就能同时改掉几百万块屏幕。</p>
+    </div>
+
+    <p class="src">图表 07 · 多选，N=101，故合计大于 100%。</p>
+  </div>
+</section>
+
+<!-- ============ 08 结论 ============ -->
+<section class="ch end" id="ch8">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="k-no">08</span>所以，问题出在哪</p>
+    <h2>不是没人呼吁，<br>是四层地基都没打。</h2>
+    <p class="lead">“要求标注”喊了很多年，记得在页面上见过加工方式的却只有 5.0%。把这件事拆开看，知情权需要四层支撑，而我们四层都缺。</p>
+
+    <div class="layers" id="layers">
+      <div class="layer" data-i="0">
+        <span class="l-no">L1</span>
+        <div><h4>分类层</h4><p>得先有一套商家、监管、消费者都认得的说法。<b>现状：两套尺子并行</b>，53.5% 的分歧就卡在这。</p></div>
+        <span class="l-state">缺</span>
+      </div>
+      <div class="layer" data-i="1">
+        <span class="l-no">L2</span>
+        <div><h4>呈现层</h4><p>得有一个固定的位置、固定的格式，让信息在点菜前出现。<b>现状：字段不存在</b>，5.0% 见过。</p></div>
+        <span class="l-state">缺</span>
+      </div>
+      <div class="layer" data-i="2">
+        <span class="l-no">L3</span>
+        <div><h4>责任层</h4><p>得有一个主体为“没标”负责。<b>现状：四方都被点名，无人认领</b>。</p></div>
+        <span class="l-state">缺</span>
+      </div>
+      <div class="layer" data-i="3">
+        <span class="l-no">L4</span>
+        <div><h4>救济层</h4><p>得有一条投诉能被听见、被处理的通道。<b>现状：81.2% 选择沉默退出</b>。</p></div>
+        <span class="l-state">缺</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <h3>如果只能改三件事</h3>
+      <ol>
+        <li><b>菜单加一行，而不是加一页。</b>不写“是否预制菜”，写“哪一步在工厂、哪一步在门店”。一行字，两套分类法都读得懂。</li>
+        <li><b>把披露做成默认开，而不是可选。</b>靠个体每次点菜前去追问，永远只有 43.6% 的人做得到。改默认值，才改得动剩下的人。</li>
+        <li><b>把“沉默”纳入监测。</b>投诉量低不代表没问题。真正该看的是：有多少人遇到了不符、却什么也没说。</li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <h4>这份调查不能说明什么</h4>
+      <ul>
+        <li>样本 <b>N=101</b>，80.2% 为 23–30 岁，属于便利样本，<b>不能外推为全国或全市比例</b>。</li>
+        <li>“页面见过加工方式 5.0%”是<b>受访者回忆</b>，不是对真实页面的核查；它反映“有没有留下印象”，不等于“页面上绝对没有”。</li>
+        <li>社媒部分为<b>目的性抽样</b>，抖音方向四、五未采集到样本，故两平台不作占比对比，只作语义参考。</li>
+        <li>“算不算预制菜”的判断基于 2024 年六部门通知口径，地方标准若有差异，结论需相应调整。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="f-t">菜单上没有那一行</p>
+    <p class="f-d">数据来源：自制问卷（N=101，2026 年 11 月）· 微博/抖音“预制菜”主题采集样本 1268 条 · 评论区留言 4635 条。</p>
+    <p class="f-d">方法说明：问卷经问卷星发放并回收；社媒样本按五个方向人工编码，编码字段含宣传用语态度、披露需求、发现后行为、商家回应。</p>
+    <p class="f-c">本页为课程数据新闻作品，不构成对任何商家的评价。</p>
+  </div>
+</footer>
+
+<script>
+/* ========================================================
+   菜单上没有那一行 · 交互脚本
+   数据口径：问卷 N=101；微博主体 1000 条；抖音主体 268 条
+   ======================================================== */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- 顶部阅读进度 ---------------- */
+  var bar = $('#progressBar');
+  var nav = document.querySelector('.nav');
+  var lastY = scrollY;
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      var p = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
+      bar.style.width = (p * 100).toFixed(2) + '%';
+      var heroH = $('.hero') ? $('.hero').offsetHeight : 600;
+      var y = scrollY;
+      nav.classList.toggle('solid', y > heroH - 120);
+      if (y > heroH) {
+        nav.classList.toggle('hide', y > lastY + 6);
+      } else {
+        nav.classList.remove('hide');
+      }
+      if (Math.abs(y - lastY) > 4) lastY = y;
+      ticking = false;
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------- 数字滚动 ---------------- */
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute('count'));
+    if (isNaN(target)) return;
+    var dec = (el.getAttribute('count').split('.')[1] || '').length;
+    var dur = 1200, t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(dec) + '%';
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(dec) + '%';
+    }
+    if (reduce) { el.textContent = target.toFixed(dec) + '%'; return; }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------------- hero 手机卡片入场 ---------------- */
+  var dishes = $$('#heroPhone .dishes li');
+  function heroSeq() {
+    dishes.forEach(function (li, i) {
+      setTimeout(function () { li.classList.add('show'); }, reduce ? 0 : 380 + i * 210);
+    });
+  }
+  heroSeq();
+
+  /* ---------------- 通用：进入视口 ---------------- */
+  var io;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var t = en.target;
+        t.classList.add('on', 'in');
+        $$('[count]', t).forEach(countUp);
+        io.unobserve(t);
+      });
+    }, { threshold: 0.22, rootMargin: '0px 0px -8% 0px' });
+    $$('.rv, .gap-fig, .tiers, .funnel, .silence, .choice, .attitude, .words, .resp, .layers, .big-num').forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    $$('.rv, .gap-fig, .tiers, .funnel, .silence, .choice, .attitude, .words, .resp, .layers').forEach(function (el) {
+      el.classList.add('on', 'in');
+      $$('[count]', el).forEach(countUp);
+    });
+  }
+
+  /* 初始化条形宽度变量 */
+  function setW(sel, attr, prop) {
+    $$(sel).forEach(function (el) {
+      var v = el.getAttribute(attr);
+      if (v != null) el.style.setProperty(prop, v + '%');
+    });
+  }
+  setW('.gbar', 'data-v', '--w');
+  $$('.t-bar i').forEach(function (i) {
+    var m = /--w:\s*([\d.]+)%/.exec(i.getAttribute('style') || '');
+    if (m) i.style.setProperty('--w', m[1] + '%');
+  });
+  setW('.f-row', 'data-p', '--w');
+  $$('.s-track i').forEach(function (i) {
+    var m = /--w:\s*([\d.]+)%/.exec(i.getAttribute('style') || '');
+    if (m) i.style.setProperty('--w', m[1] + '%');
+  });
+  $$('.c-bar i').forEach(function (i) {
+    var m = /--h:\s*([\d.]+)%/.exec(i.getAttribute('style') || '');
+    if (m) i.style.setProperty('--h', m[1] + '%');
+  });
+  $$('.at-seg').forEach(function (s) {
+    var m = /--w:\s*([\d.]+)%/.exec(s.getAttribute('style') || '');
+    if (m) s.style.setProperty('--w', m[1] + '%');
+  });
+  $$('.r-bar i').forEach(function (i) {
+    var m = /--w:\s*([\d.]+)%/.exec(i.getAttribute('style') || '');
+    if (m) i.style.setProperty('--w', m[1] + '%');
+  });
+
+  /* ---------------- 悬停读数 ---------------- */
+  var roMap = {
+    gapReadout: {
+      '菜名': '<b>91 人</b>／101 人。这一栏几乎没有成本，所以它一定在。',
+      '价格': '<b>90 人</b>。价格是交易必需项，平台比商家更在意它有没有写清。',
+      '菜品图片': '<b>90 人</b>。图片能刺激下单，所以它是标配。',
+      '销量': '<b>49 人</b>。销量是转化率工具，约一半的店在用。',
+      '辣度口味': '<b>48 人</b>。这一栏关乎"能不能吃"，属于安全信息，普及率也不高。',
+      '原料分量': '<b>15 人</b>。原料只写"有什么"，不写"怎么来的"。',
+      '加工方式': '<b>5 人</b>／101 人。全表最低。不是消费者没注意，是这一栏根本不存在。',
+      '加工来源': '<b>71 人</b>希望看到。是"实际见到"比例的 <b>14 倍</b>。',
+      '门店工序': '<b>69 人</b>。想知道"哪一步在店里做"。',
+      '是否冷冻预处理': '<b>64 人</b>。这是最接近"是不是料理包"的一种问法。',
+      '原料信息': '<b>51 人</b>。原料信息排在最后，说明人们更在意"怎么做"而不是"用什么做"。'
+    },
+    tierReadout: {
+      'A': '<b>政策：不属于预制菜。</b>但仍有 9.9% 的人认为"算"。<br>当最没有争议的一档都有人判错，说明"预制菜"在公众心里不是分类，是标签。',
+      'B': '<b>这是全篇的分歧点。</b>政策按"工业化程度"划线，中央厨房预处理不算预制菜；消费者按"门店动作"划线，只要拆了包装、没有从头做到尾，就算。<br>53.5% 对 46.5%，几乎对半。',
+      'C': '<b>政策：属于预制菜。</b>86.1% 的人同意。<br>唯一有共识的一档。分歧不在两端，在中间那一段。'
+    },
+    funnelReadout: {
+      '101': '起点：101 份有效问卷。',
+      '59': '从 101 到 59，<b>42 人（41.6%）</b>根本不会留意"是不是现做"。他们不是不关心，是没把这件事当成一个可判断的变量。',
+      '44': '从 59 到 44，<b>15 人</b>留意了但没有问。最常见的理由是"怕麻烦""问了也未必说实话"。',
+      '17': '从 44 到 17，<b>27 人</b>没有得到明确答复：其中 17 人听到的是"应该是吧""差不多"，10 人说对方也不清楚。<br><b>真正拿到确定信息的，只有 16.8%。</b>'
+    },
+    choiceReadout: {
+      'labeled': '<b>24 人</b>选标注的那家。<br>注意标注写的是"门店复热"——等于自曝短板。仍有近四分之一人选它，说明"肯说"本身构成一种信任信号。',
+      'unlabeled': '<b>27 人</b>选了没标的那家，比选标注的还多 3 人。可能的解读：不标＝问题不大；或者标了反而提醒我这是预制菜。',
+      'other': '<b>48 人</b>说要看口味和价格。<br>对这部分人，加工信息不是决策变量——<b>它是一件"应该有人告诉我、但不影响我选哪家"的事。</b>'
+    },
+    attitudeReadout: {
+      'rec': '<b>150 条（46.9%）明确认可</b>这类表述。<br>典型语境不是"支持商家"，而是"我自己也买预制菜"：<i>"冰箱里常备的猪肚鸡，是我优选的预制菜，味道不错份量合适。"</i>',
+      'que': '<b>101 条（31.6%）明确质疑</b>"现炒"这个说法。<br>他们的判断依据往往是温度：<i>"菜都不怎么热，温温的……我是怎么判断出来的呢，就是菜都不怎么热。"</i>',
+      'lie': '<b>55 条（17.2%）直接指认宣传与实际不符</b>。<br><i>"不是不接受预制菜，只是不能接受明明是预制菜还偏要说是现炒现做的。"</i>',
+      'hold': '<b>14 条（4.4%）语气保留</b>，多为"看情况""不好说""吃不出来"。<br>这 14 条恰好说明：多数时候，消费者手上没有可验证的证据。'
+    }
+  };
+
+  function bindReadout(containerSel, readoutId, keyFn) {
+    var box = document.getElementById(readoutId);
+    if (!box) return;
+    var def = box.innerHTML;
+    $$(containerSel).forEach(function (el) {
+      var key = keyFn(el);
+      var txt = (roMap[readoutId] || {})[key];
+      if (!txt) return;
+      el.addEventListener('pointerenter', function () {
+        box.innerHTML = '<p>' + txt + '</p>';
+        box.classList.add('live');
+      });
+      el.addEventListener('focusin', function () {
+        box.innerHTML = '<p>' + txt + '</p>';
+        box.classList.add('live');
+      });
+    });
+    box.addEventListener('pointerleave', function () {
+      // 保留最后一次内容，不清空（老师偏好：触发后持续存在）
+    });
+  }
+
+  bindReadout('.gbar', 'gapReadout', function (el) { return $('.g-name', el).textContent.trim(); });
+  bindReadout('.tier', 'tierReadout', function (el) { return $('.t-no', el).textContent.trim(); });
+  bindReadout('.f-row', 'funnelReadout', function (el) { return el.getAttribute('data-n'); });
+  bindReadout('.c-col', 'choiceReadout', function (el) { return el.getAttribute('data-k'); });
+  bindReadout('.at-seg', 'attitudeReadout', function (el) { return el.getAttribute('data-k'); });
+
+  /* 责任行：悬停后保持展开 */
+  $$('.r-row').forEach(function (r) {
+    r.addEventListener('pointerenter', function () { r.classList.add('open'); });
+    r.addEventListener('focusin', function () { r.classList.add('open'); });
+  });
+
+  /* ---------------- 词云淡入 ---------------- */
+  var cloud = $('#wordCloud');
+  if (cloud) {
+    $$('span', cloud).forEach(function (s, i) {
+      s.style.transitionDelay = (i * 70) + 'ms';
+    });
+  }
+
+  /* ---------------- 沉默区：数字与条 ---------------- */
+  var silence = $('#silence');
+  if (silence) {
+    var sIO = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        $$('.s-track i', en.target).forEach(function (i) {
+          var m = /--w:\s*([\d.]+)%/.exec(i.getAttribute('style') || '');
+          if (m) i.style.width = m[1] + '%';
+        });
+        var mb = $('.mini-bars');
+        if (mb) mb.classList.add('on');
+        sIO.unobserve(en.target);
+      });
+    }, { threshold: 0.3 });
+    sIO.observe(silence);
+  }
+
+  /* ---------------- 图表：进入视口触发条宽 ---------------- */
+  function grow(sel, cls) {
+    if (!('IntersectionObserver' in window)) return;
+    var gIO = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('on');
+        gIO.unobserve(en.target);
+      });
+    }, { threshold: 0.25 });
+    $$(sel).forEach(function (el) { gIO.observe(el); });
+  }
+  grow('.gap-fig', 'on');
+  grow('.tiers', 'on');
+  grow('.funnel', 'on');
+  grow('.choice', 'on');
+  grow('.attitude', 'on');
+  grow('.resp', 'on');
+  grow('.words', 'on');
+
+})();
+
+</script>
+</body>
+</html>
